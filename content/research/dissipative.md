@@ -3,10 +3,6 @@ title: "Dissipative dynamics"
 date: 2026-06-30
 ---
 
-
-
-<br />
-
 ## Dissipative cooling in a realistic setting
 ---
 {{% reference-list %}}
@@ -22,7 +18,7 @@ date: 2026-06-30
 
 {{% research-description %}}
 
-Dissipative dynamics offers a promising route for preparing thermal and ground states of quantum many-body systems, and has seen rapid development in recent years. Many proposed dissipative algorithms are designed for the fault-tolerant regime and remain beyond the reach of near-term quantum devices. Here, we focus on a more realistic setting and ask what can be achieved using quasi-local, short-time dissipative cooling protocols<sup>[3,4]</sup>. We find that, although such protocols do not prepare the exact ground state, they can rapidly access a low-energy manifold that retains rich physical information, including signatures of quantum phases. Notably, this includes Berezinskii-Kosterlitz-Thouless (BKT) transitions with exponentially small spectral gaps, as well as topological phase transitions in Chern insulators.
+Dissipative dynamics offers a promising route to preparing thermal and ground states of quantum many-body systems, but many proposed algorithms target the fault-tolerant regime, beyond the reach of near-term devices. We ask what quasi-local, short-time dissipative cooling protocols<sup>[3,4]</sup> can achieve instead. Although they do not prepare the exact ground state, they rapidly reach a low-energy manifold that still carries signatures of quantum phases, including BKT transitions with exponentially small spectral gaps and topological phase transitions in Chern insulators.
 
 {{% /research-description %}}
 

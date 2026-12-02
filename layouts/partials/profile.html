@@ -6,16 +6,19 @@
       </a>
     {{ end }}
     <div class="profile__identity">
-      {{ if .IsHome }}
-        <h1 class="profile__title">
-          <a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Params.Title }}</a>
-        </h1>
-      {{ else }}
-        <a class="profile__title" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Params.Title }}</a>
-      {{ end }}
-      {{ with strings.TrimSpace .Site.Params.description }}
-        <p class="profile__description">{{ replace . "\n" "<br />" | safeHTML }}</p>
-      {{ end }}
+      <div class="profile__titles">
+        {{ if .IsHome }}
+          <h1 class="profile__title">
+            <a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Params.Title }}</a>
+          </h1>
+        {{ else }}
+          <a class="profile__title" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Params.Title }}</a>
+          {{- /* The page title sits beside the name on wide screens; narrow screens show .page-title instead. */}}
+          {{ if and .Title (ne .Kind "404") }}
+            <h1 class="profile__page">{{ .Title }}</h1>
+          {{ end }}
+        {{ end }}
+      </div>
     </div>
   </div>
 </section>

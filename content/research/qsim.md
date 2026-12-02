@@ -1,12 +1,8 @@
 ---
-title: "Methods for quantum simulation"
+title: "Quantum simulation protocols"
 date: 2024-05-28
 
----
-
-Quantum simulation is among the most promising frontiers of quantum computing. We aim to design methods that lead to practical applications on current and near-term quantum devices.
-
-<br>
+--- 
 
 ## Ancilla-free measurement of complex quantum amplitudes
 - - -
@@ -27,7 +23,7 @@ Quantum simulation is among the most promising frontiers of quantum computing. W
 
 {{% research-description %}}
 
-The Loschmidt amplitude, a complex number of the form  \( \langle \psi' | e^{-iHt} |\psi \rangle \), occurs naturally in various quantum algorithms, study of quantum chaos, and so on. Compared with its absolute value, the complex phase is relatively hard to extract on quantum computers. The standard method is the Hadamard test, which gives rise to large overheads due to the need for global controlled-unitary operations. We introduce a quantum algorithm based on complex analysis that overcomes this problem: ***no*** ancillary qubits, ***no*** control operations, only time evolution required.
+The Loschmidt amplitude \( \langle \psi' | e^{-iHt} |\psi \rangle \) appears in many quantum algorithms and in the study of quantum chaos. Its complex phase is harder to extract than its absolute value: the standard Hadamard test incurs large overheads from global controlled-unitary operations. We introduce an algorithm based on complex analysis that avoids them, requiring ***no*** ancillary qubits and ***no*** controlled operations, only time evolution.
 
 {{% /research-description %}}
 
@@ -53,7 +49,7 @@ The Loschmidt amplitude, a complex number of the form  \( \langle \psi' | e^{-iH
 
 {{% research-description %}}
 
-Due to decoherence and noise in current devices, it is currently challenging to perform digital quantum simulation in a regime that is intractable with classical computers. In this work, we propose a practical experimental protocol for probing dynamics and equilibrium properties on near-term digital quantum computers, based on the ***prethermalization*** phenomenon and a proposed ***error mitigation*** scheme.
+Decoherence and noise make it challenging for current devices to reach digital quantum simulations that are classically intractable. We propose a practical protocol for probing dynamics and equilibrium properties on near-term digital quantum computers, based on the ***prethermalization*** phenomenon and a new ***error mitigation*** scheme.
 
 {{% /research-description %}}
 

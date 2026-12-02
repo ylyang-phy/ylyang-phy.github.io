@@ -1,0 +1,18 @@
+{{- /* Opening statement of the home page, followed by the contact links from params.socialIcons. */ -}}
+<div class="lead">
+  <p class="lead__text">{{ .Inner | strings.TrimSpace | .Page.RenderString }}</p>
+  <ul class="link-buttons">
+    {{- range site.Params.socialIcons }}
+      <li>
+        <a href="{{ .url }}"{{ if not (strings.HasPrefix .url "mailto:") }} target="_blank" rel="noopener me"{{ end }}>
+          {{- if eq .icon "email" }}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5Zm9 7.1L19 7H5l7 5.1Zm0 2.4L5 9.4V17h14V9.4l-7 5.1Z" /></svg>
+          {{- else if eq .icon "google-scholar" }}
+            <i class="ai ai-google-scholar-square" aria-hidden="true"></i>
+          {{- end }}
+          <span>{{ .title }}</span>
+        </a>
+      </li>
+    {{- end }}
+  </ul>
+</div>

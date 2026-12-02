@@ -47,6 +47,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Section list on research pages: mark the section currently being read.
+  const tocLinks = [...document.querySelectorAll('.toc a')];
+  const tocTargets = tocLinks
+    .map((link) => ({ link, heading: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
+    .filter((entry) => entry.heading);
+  if (tocTargets.length) {
+    const markCurrent = () => {
+      const line = 150; // just below the sticky header
+      let current = null;
+      tocTargets.forEach((entry) => {
+        if (entry.heading.getBoundingClientRect().top <= line) current = entry;
+      });
+      const atBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 4;
+      if (atBottom) current = tocTargets[tocTargets.length - 1];
+      tocTargets.forEach((entry) => entry.link.classList.toggle('toc__link--active', entry === current));
+    };
+    document.addEventListener('scroll', markCurrent, { passive: true });
+    window.addEventListener('resize', markCurrent);
+    markCurrent();
+  }
+
   const colorPreference = window.matchMedia('(prefers-color-scheme: dark)');
   colorPreference.addEventListener('change', (event) => {
     if (!getStoredTheme()) setTheme(event.matches ? 'dark' : 'light', false);

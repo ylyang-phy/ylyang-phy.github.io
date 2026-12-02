@@ -1,6 +1,17 @@
 {{ define "main" }}
-  <article class="content">
-    <h1>{{ title .Title }}</h1>
-    {{ .Content }}
-  </article>
+  {{- /* Research pages with several sections get a section list beside the text (wide windows only). */}}
+  {{- $toc := and (eq .Section "research") (ge (len (findRE `<li>` .TableOfContents)) 2) }}
+  <div class="page{{ if $toc }} page--toc{{ end }}">
+    {{- if $toc }}
+      <aside class="toc" aria-label="On this page">
+        <p class="toc__label">On this page</p>
+        {{ .TableOfContents }}
+      </aside>
+    {{- end }}
+    <article class="content{{ with .Section }} content--{{ . }}{{ end }}{{ with .Params.class }} content--{{ . }}{{ end }}">
+      {{- /* Shown only where the header has no room for the page title (see .profile__page). */}}
+      <div class="page-title" role="heading" aria-level="1">{{ .Title }}</div>
+      {{ .Content }}
+    </article>
+  </div>
 {{ end }}

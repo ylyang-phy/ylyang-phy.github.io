@@ -3,10 +3,7 @@ title: "Spectral analysis with energy filters"
 date: 2025-10-08
 ---
 
-Thermal properties of quantum many-body systems are often encoded in their "diagonal" part in the Hamiltonian eigenbasis. For example, in the framework of the eigenstate thermalization hypothesis (ETH), each individual energy eigenstate locally resembles a thermal state. States that are easy to prepare, such as pure product states or the maximally mixed state, typically have extensive energy variance that prohibits extraction of thermal properties. 
-
-
-A natural way to reduce energy fluctuations and coherences is to apply spectral filters, which suppress contributions from undesired energy eigenstates away from the target energy. In this series of work, we apply Gaussian spectral filters to probe spectral properties of quantum many-body systems. This approach provides a useful framework for studying a range of questions, including thermalization and quantum phase transitions.
+Under the eigenstate thermalization hypothesis (ETH), each energy eigenstate of a quantum many-body system locally resembles a thermal state. States that are easy to prepare, such as product states or the maximally mixed state, instead have an extensive energy variance that obscures thermal properties. ***Spectral filters*** suppress the weight of eigenstates away from a target energy. We use Gaussian filters to probe spectral properties of many-body systems, with applications to thermalization and quantum phase transitions.
 
 
 <center>{{< figure src="/img/research_filtering.jpg" width="700" >}} 
@@ -15,7 +12,7 @@ A natural way to reduce energy fluctuations and coherences is to apply spectral 
  </center>
 <br />
 
-## Filtering the maximally mixed state: microcanonical ensemble as thermalization probe
+## Microcanonical ensemble as thermalization probe
 
 - - - 
 
@@ -36,9 +33,7 @@ A natural way to reduce energy fluctuations and coherences is to apply spectral 
 
 {{% research-description %}}
 
-The ***microcanonical ensemble*** at finite energy density plays a central role in many-body physics, enabling the study of long-time dynamics and nonequilibrium phenomena. For example, the comparison of microcanonical and canonical ensemble observable expectation values serves as a probe of whether a quantum many-body system thermalizes.
-
-Unlike canonical ensembles, however, few algorithm previously existed for computing microcanonical properties. This challenge can be addressed by applying spectral filters to a maximally mixed state. In one-dimensional systems, these filters can be efficiently implemented using tensor networks via Chebyshev or Fourier expansions. It also serves as an efficient quantum algorithm<sup>[5]</sup>.
+The ***microcanonical ensemble*** at finite energy density plays a central role in many-body physics: comparing it with the canonical ensemble, for example, probes whether a system thermalizes. Yet few algorithms existed for computing microcanonical properties. We obtain them by filtering the maximally mixed state. In one dimension, the filter can be implemented efficiently with tensor networks via Chebyshev or Fourier expansions, and the approach also serves as an efficient quantum algorithm<sup>[5]</sup>.
 
 {{% /research-description %}}
 
@@ -49,7 +44,7 @@ Unlike canonical ensembles, however, few algorithm previously existed for comput
 
 
 
-## Filtering pure states: what is the required filter width?
+## How thermal is a filtered state?
 
 - - - 
 
@@ -64,9 +59,7 @@ Unlike canonical ensembles, however, few algorithm previously existed for comput
 
 {{% research-description %}}
 
-In an extreme case when the filter width \(\delta\) is exponentially small in system size, applying the spectral filter to a pure initial state yields an energy eigenstate, which locally resembles thermal states if assuming ETH. Can the choice of \(\delta\) be relaxed?
-
-We answer this question by extending the definition of spectral filters to Floquet dynamics. This setting allows us to analytically compute the Rènyi-\(\alpha\) entanglement entropies of Floquet-filtered states, which are distinct for different \(\alpha\) and only logarithmic in \(1 / \delta\) when \( \alpha > 1\). Moreover, under the assumption of Floquet ETH, we show that for local observables, their errors from thermal values are upper bounded by \( \mathcal{O}(\sqrt{\delta}) \). Finally, by establishing a mapping between Hamiltonian- and Floquet- filtered states, the results can be generalized back to spectral filtered states in the normal Hamiltonian setting.
+A filter of width \(\delta\) exponentially small in system size turns a pure state into an energy eigenstate, which is locally thermal under ETH. Can \(\delta\) be larger? We answer this by extending spectral filters to Floquet dynamics, where the Rényi-\(\alpha\) entanglement entropies of filtered states can be computed analytically: they differ for different \(\alpha\) and are only logarithmic in \(1/\delta\) for \(\alpha > 1\). Assuming Floquet ETH, local observables deviate from their thermal values by at most \(\mathcal{O}(\sqrt{\delta})\). A mapping between Floquet- and Hamiltonian-filtered states carries these results over to the Hamiltonian setting.
 
 {{% /research-description %}}
 
@@ -77,7 +70,7 @@ We answer this question by extending the definition of spectral filters to Floqu
 
 
 
-## Filtering pure states: measuring eigenvalue degeneracies
+## Measuring eigenvalue degeneracies
 
 ---
 
@@ -95,7 +88,7 @@ We answer this question by extending the definition of spectral filters to Floqu
 
 {{% research-description %}}
 
-By scanning over different filter centers, one can reconstruct the local density of states of a chosen initial state, thereby estimating the underlying energy eigenvalues<sup>[6]</sup>. Remarkably, when multiple initial states are available, this approach also enables the estimation of eigenvalue ***degeneracies***, which is missing in conventional quantum phase estimation algorithms.
+Scanning the filter center reconstructs the local density of states of an initial state, and thereby the energy eigenvalues<sup>[6]</sup>. With several initial states, the same approach also estimates eigenvalue ***degeneracies***, which conventional quantum phase estimation does not provide.
 
 {{% /research-description %}}
 

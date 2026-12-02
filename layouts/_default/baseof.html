@@ -3,8 +3,10 @@
   {{ partial "head.html" . }}
   <body>
     <div class="site-shell">
-      {{ partial "profile.html" . }}
-      {{ partial "navbar.html" . }}
+      <header class="site-header">
+        {{ partial "profile.html" . }}
+        {{ partial "navbar.html" . }}
+      </header>
       <main class="site-main" id="main-content">
         {{ block "main" . }}{{ end }}
       </main>

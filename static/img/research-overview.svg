@@ -3,7 +3,7 @@
   <desc id="ro-desc">A quantum many-body spin system in the centre, studied with tensor networks (left) and quantum algorithms (right). Below: spectral filtering of the density of states, dissipative cooling towards low energies, and thermalization dynamics.</desc>
   <style>
     .ro-fig { --ro-ink: var(--text, #464646); --ro-muted: var(--muted, #777777); --ro-bg: var(--background, #ffffff); --ro-blue: #2743d8; --ro-cyan: #14b4ea; --ro-coral: #ee7752; --ro-l0: #ee7752; --ro-l1: #c66d6d; --ro-l2: #9e6288; --ro-l3: #7758a2; --ro-l4: #4f4dbd; --ro-l5: #2743d8;
-      font-family: 'Helvetica Neue', 'Work Sans', 'PingFang SC', Arial, sans-serif; }
+      font-family: Inter, 'Helvetica Neue', 'PingFang SC', Arial, sans-serif; }
     :root[data-theme="dark"] .ro-fig { --ro-ink: var(--text, #eeeeee); --ro-muted: var(--muted, #b7b7b7); --ro-bg: var(--background, #152028); --ro-blue: #8098ff; --ro-cyan: #4ccbf7; --ro-coral: #f58d6a; --ro-l0: #f58d6a; --ro-l1: #de8f88; --ro-l2: #c691a6; --ro-l3: #af94c3; --ro-l4: #9796e1; --ro-l5: #8098ff; }
     .ro-fig text { fill: var(--ro-ink); text-anchor: middle; }
     .ro-fig .ro-h { font-size: 23px; font-weight: 600; letter-spacing: 0.4px; }
