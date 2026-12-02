@@ -6,13 +6,13 @@ date: 2025-10-08
 Under the eigenstate thermalization hypothesis (ETH), each energy eigenstate of a quantum many-body system locally resembles a thermal state. States that are easy to prepare, such as product states or the maximally mixed state, instead have an extensive energy variance that obscures thermal properties. ***Spectral filters*** suppress the weight of eigenstates away from a target energy. We use Gaussian filters to probe spectral properties of many-body systems, with applications to thermalization and quantum phase transitions.
 
 
-<center>{{< figure src="/img/research_filtering.jpg" width="700" >}} 
+<center>{{< figure src="/img/research_filtering.svg" width="700" >}} 
 
 **Left:** filtering a pure state; **Right:** filtering the maximally mixed state
  </center>
 <br />
 
-## Microcanonical ensemble as thermalization probe
+## Probing thermalization with spectral filters
 
 - - - 
 
@@ -44,22 +44,25 @@ The ***microcanonical ensemble*** at finite energy density plays a central role 
 
 
 
-## How thermal is a filtered state?
+## Measuring degeneracies with spectral filters
 
-- - - 
+---
+
 
 {{% reference-list %}}
 
-- [3] **How thermal is a filtered state?**
+- [3] **Quantum Filtering and Analysis of Multiplicities in Eigenvalue Spectra**
   <br />
-  <span style="color: salmon">***Y. Yang***</span>, *J. I. Cirac, and M. C. Bañuls*, 
-  [arXiv:2607.06847 [quant-ph]](https://arxiv.org/abs/2607.06847)
+  *Z. Ding, L. Lin*, <span style="color: salmon">***Y. Yang***</span>, *R. Zhang*, 
+  [PRX Quantum **7**, 020318 (2026)](https://journals.aps.org/prxquantum/abstract/10.1103/jch7-734h?__cf_chl_f_tk=sKJFkP7ctrMyXMAHiWL0JBW7sEzwVUovutH5RnDyLIE-1782840710-1.0.1.1-PCGfAPr3GKGzD.V6eOoV.INx8hcBmtzVE3hfLfgSlI4)
 
 {{% /reference-list %}}
 
+<center>{{< figure src="/img/research_QFAMES.svg" width="600" >}} </center>
+
 {{% research-description %}}
 
-A filter of width \(\delta\) exponentially small in system size turns a pure state into an energy eigenstate, which is locally thermal under ETH. Can \(\delta\) be larger? We answer this by extending spectral filters to Floquet dynamics, where the Rényi-\(\alpha\) entanglement entropies of filtered states can be computed analytically: they differ for different \(\alpha\) and are only logarithmic in \(1/\delta\) for \(\alpha > 1\). Assuming Floquet ETH, local observables deviate from their thermal values by at most \(\mathcal{O}(\sqrt{\delta})\). A mapping between Floquet- and Hamiltonian-filtered states carries these results over to the Hamiltonian setting.
+Scanning the filter center reconstructs the local density of states of an initial state, and thereby the energy eigenvalues<sup>[6]</sup>. With several initial states, the same approach also estimates eigenvalue ***degeneracies***, which conventional quantum phase estimation does not provide.
 
 {{% /research-description %}}
 
@@ -70,25 +73,24 @@ A filter of width \(\delta\) exponentially small in system size turns a pure sta
 
 
 
-## Measuring eigenvalue degeneracies
+## How thermal is a filtered state?
 
----
-
+- - - 
 
 {{% reference-list %}}
 
-- [4] **Quantum Filtering and Analysis of Multiplicities in Eigenvalue Spectra**
+- [4] **How thermal is a filtered state?**
   <br />
-  *Z. Ding, L. Lin*, <span style="color: salmon">***Y. Yang***</span>, *R. Zhang*, 
-  [PRX Quantum **7**, 020318 (2026)](https://journals.aps.org/prxquantum/abstract/10.1103/jch7-734h?__cf_chl_f_tk=sKJFkP7ctrMyXMAHiWL0JBW7sEzwVUovutH5RnDyLIE-1782840710-1.0.1.1-PCGfAPr3GKGzD.V6eOoV.INx8hcBmtzVE3hfLfgSlI4)
+  <span style="color: salmon">***Y. Yang***</span>, *J. I. Cirac, and M. C. Bañuls*, 
+  [arXiv:2607.06847 [quant-ph]](https://arxiv.org/abs/2607.06847)
 
 {{% /reference-list %}}
 
-<center>{{< figure src="/img/QFAMES_flowchart.png" width="500" >}} </center>
+<center>{{< figure src="/img/research_filter_thermality.svg" width="800" >}} </center>
 
 {{% research-description %}}
 
-Scanning the filter center reconstructs the local density of states of an initial state, and thereby the energy eigenvalues<sup>[6]</sup>. With several initial states, the same approach also estimates eigenvalue ***degeneracies***, which conventional quantum phase estimation does not provide.
+A filter of width \(\delta\) exponentially small in system size turns a pure state into an energy eigenstate, which is locally thermal under ETH. Can \(\delta\) be larger? We answer this by extending spectral filters to Floquet dynamics, where the Rényi-\(\alpha\) entanglement entropies of filtered states can be computed analytically: they differ for different \(\alpha\) and are only logarithmic in \(1/\delta\) for \(\alpha > 1\). Assuming Floquet ETH, local observables deviate from their thermal values by at most \(\mathcal{O}(\sqrt{\delta})\). A mapping between Floquet- and Hamiltonian-filtered states carries these results over to the Hamiltonian setting.
 
 {{% /research-description %}}
 

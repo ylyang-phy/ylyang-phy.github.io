@@ -17,7 +17,7 @@ date: 2024-05-28
 {{% /reference-list %}}
 
 {{% columns float=right %}}
-{{< figure src="/img/research_PSQM.png" >}}
+{{< figure src="/img/research_PSQM.svg" >}}
 
 {{% /columns %}}
 
@@ -43,7 +43,7 @@ The Loschmidt amplitude \( \langle \psi' | e^{-iHt} |\psi \rangle \) appears in 
 {{% /reference-list %}}
 
 {{% columns float=left %}}
-{{< figure src="/img/research_PEVP.png" >}}
+{{< figure src="/img/research_PEVP.svg" >}}
 
 {{% /columns %}}
 

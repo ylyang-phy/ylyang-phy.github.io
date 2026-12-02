@@ -9,7 +9,11 @@ class: "bio"
 {{< cv-item when="2025–present"
     title="Postdoctoral Scholar"
     org="Department of Mathematics, UC Berkeley" url="https://math.berkeley.edu/home" place="Berkeley, USA"
-    note="Advisor: Prof. Lin Lin · Visiting Scholar at [Caltech](https://www.cms.caltech.edu/), Pasadena, USA" >}}
+    note="Advisor: Prof. Lin Lin" >}}
+
+{{< cv-item when="2026–present"
+    title="Visiting Scholar"
+    org="Department of Computing + Mathematical Sciences, Caltech" url="https://www.cms.caltech.edu/" place="Pasadena, USA" >}}
 
 {{< cv-item when="2021–2025"
     title="Ph.D. Physics"

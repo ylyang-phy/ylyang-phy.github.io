@@ -12,9 +12,7 @@ date: 2026-06-30
 
 {{% /reference-list %}}
 
-
-<br>
-<center>{{< figure src="/img/research_dissipative_phase.png" width="500" >}} </center>
+<center>{{< figure src="/img/research_dissipative_phase.svg" width="700" >}} </center>
 
 {{% research-description %}}
 
@@ -33,13 +31,11 @@ Dissipative dynamics offers a promising route to preparing thermal and ground st
 {{% reference-list %}}
 
 - [2] **Gauged optimization of locally purified density operators**
-  <br> <span style="color: salmon"> ***Y. Yang***</span>, *R. Chi*, *H.-E. Li*, *L. Lin*, [arXiv:2612.01220 [quant-ph]](https://arxiv.org/abs/2612.01220)
+  <br> <span style="color: salmon"> ***Y. Yang***</span>, *R. Chi*, *H.-E. Li*, *L. Lin*, [arXiv:2612.01220 [quant-ph]](https://arxiv.org/abs/2612.01220) · [Code on GitHub](https://github.com/ylyang-phy/GOLDEN)
 
 {{% /reference-list %}}
 
-
-<br>
-<center>{{< figure src="/img/research_GOLDEN.png" width="800" >}} </center>
+<center>{{< figure src="/img/research_GOLDEN.svg" width="800" >}} </center>
 
 {{% research-description %}}
 
