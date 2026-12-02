@@ -21,7 +21,7 @@ pluralizeListTitles = false
 		identifier = "research"
 
 	[[menu.main]]
-        name = "Dissipative cooling"
+        name = "Dissipative dynamics"
         weight = 210
         url = "/research/dissipative"
         parent = "research"  
