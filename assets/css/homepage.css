@@ -416,7 +416,7 @@ hr {
 
 /* Two layouts of the overview figure: wide for desktop, stacked for phones. */
 .content figure.research-overview--wide {
-  max-width: 980px;
+  max-width: var(--measure);
 }
 
 .content figure.research-overview--tall {
@@ -439,10 +439,6 @@ hr {
 .content--bio > * {
   max-width: var(--measure);
   margin-inline: auto;
-}
-
-.content--home > figure.research-overview--wide {
-  max-width: 980px;
 }
 
 .content--home h3,
