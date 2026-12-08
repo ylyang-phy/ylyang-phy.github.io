@@ -13,7 +13,7 @@
   <div class="cv__body">
     <p class="cv__title">{{ .Get "title" }}</p>
     <p class="cv__org">
-      {{- with .Get "url" }}<a href="{{ . }}">{{ $.Get "org" }}</a>{{ else }}{{ .Get "org" }}{{ end -}}
+      {{- with .Get "url" }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $.Get "org" }}</a>{{ else }}{{ .Get "org" }}{{ end -}}
       {{- with .Get "place" }}<span class="cv__place">{{ . }}</span>{{ end -}}
     </p>
     {{- with .Get "note" }}
