@@ -1,0 +1,24 @@
+# Interface text of the English pages. zh.toml holds the same keys in Chinese.
+
+on_this_page = "On this page"
+site_identity = "Site identity"
+home = "Home"
+logo_alt = "{{ .Name }} logo"
+primary_navigation = "Primary navigation"
+display_controls = "Display controls"
+open_navigation = "Open navigation"
+close_navigation = "Close navigation"
+switch_theme = "Switch color theme"
+
+# Language switch: the link shows the name of the language it leads to.
+lang_en = "EN"
+lang_zh = "中文"
+read_in_en = "Read this page in English"
+read_in_zh = "阅读本页中文版"
+
+email = "Email"
+google-scholar = "Google Scholar"
+
+page_not_found = "Page not found"
+page_not_found_text = "The requested page does not exist."
+return_home = "Return home"

@@ -10,7 +10,7 @@
           {{- else if eq .icon "google-scholar" }}
             <i class="ai ai-google-scholar-square" aria-hidden="true"></i>
           {{- end }}
-          <span>{{ .title }}</span>
+          <span>{{ i18n .icon | default .title }}</span>
         </a>
       </li>
     {{- end }}

@@ -1,0 +1,23 @@
+# 中文页面的界面文字；与 en.toml 的键一一对应。
+
+on_this_page = "本页内容"
+site_identity = "网站标识"
+home = "首页"
+logo_alt = "{{ .Name }}的标志"
+primary_navigation = "主导航"
+display_controls = "显示设置"
+open_navigation = "打开导航菜单"
+close_navigation = "关闭导航菜单"
+switch_theme = "切换深色／浅色主题"
+
+lang_en = "EN"
+lang_zh = "中文"
+read_in_en = "Read this page in English"
+read_in_zh = "阅读本页中文版"
+
+email = "邮箱"
+google-scholar = "Google Scholar"
+
+page_not_found = "页面不存在"
+page_not_found_text = "您访问的页面不存在。"
+return_home = "返回首页"

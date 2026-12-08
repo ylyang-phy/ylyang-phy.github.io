@@ -1,24 +1,27 @@
-<section class="profile" aria-label="Site identity">
+<section class="profile" aria-label="{{ i18n "site_identity" }}">
   <div class="profile__inner">
     {{ with .Site.Params.profilePicture }}
-      <a class="profile__logo-link" href="{{ $.Site.Home.RelPermalink }}" aria-label="Home">
-        <img class="profile__logo" src="{{ . | relURL }}" alt="{{ $.Site.Params.author }} logo" />
+      <a class="profile__logo-link" href="{{ $.Site.Home.RelPermalink }}" aria-label="{{ i18n "home" }}">
+        <img class="profile__logo" src="{{ . | relURL }}" alt="{{ i18n "logo_alt" (dict "Name" $.Site.Params.author) }}" />
       </a>
     {{ end }}
+    {{- /*
+      The header shows the logo and, on wide screens, the page title; the name itself is not shown.
+      The home page keeps it as a hidden heading for screen readers and search engines.
+    */}}
     <div class="profile__identity">
-      <div class="profile__titles">
-        {{ if .IsHome }}
-          <h1 class="profile__title">
-            <a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Params.Title }}</a>
-          </h1>
-        {{ else }}
-          <a class="profile__title" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Params.Title }}</a>
-          {{- /* The page title sits beside the name on wide screens; narrow screens show .page-title instead. */}}
-          {{ if and .Title (ne .Kind "404") }}
-            <h1 class="profile__page">{{ .Title }}</h1>
-          {{ end }}
-        {{ end }}
-      </div>
+      {{ if .IsHome }}
+        <h1 class="visually-hidden">{{ .Site.Params.Title }}</h1>
+        {{- /* Shown title: the home page's menu name ("About" / "关于"). */}}
+        {{- range site.Menus.main }}
+          {{- if eq .Identifier "about" }}
+            <p class="profile__page">{{ .Name }}</p>
+          {{- end }}
+        {{- end }}
+      {{ else if and .Title (ne .Kind "404") }}
+        {{- /* Narrow screens show .page-title in the article instead. */}}
+        <h1 class="profile__page">{{ .Title }}</h1>
+      {{ end }}
     </div>
   </div>
 </section>

@@ -2,60 +2,105 @@ baseURL = "https://ylyang-phy.github.io/"
 publishDir = "public"
 
 
-locale = "en-us"
-title = "Yilun Yang"
-author = "Yilun Yang"
+# English is served at the site root and Chinese under /zh/. Each page's translation sits next to
+# it as <name>.zh.md; the 中文 / EN switch in the header links the two versions of a page.
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
 pluralizeListTitles = false
 
 
-[menu]
-	[[menu.main]]
-		name = "About"
-		identifier = "about"
-		weight = 100
-		url = "/"
-    
-	[[menu.main]]
-		name = "Research"
-		weight = 200
-		identifier = "research"
+[languages]
+	[languages.en]
+		weight = 1
+		locale = "en-US"
+		label = "English"
+		title = "Yilun Yang"
+		[languages.en.params]
+			title = "Yilun Yang"
+			author = "Yilun Yang"
+			description = "Yilun Yang, postdoctoral scholar at UC Berkeley, develops tensor-network methods and quantum algorithms to study thermal and dynamical properties of quantum many-body systems."
 
-	[[menu.main]]
-        name = "Dissipative dynamics"
-        weight = 210
-        url = "/research/dissipative"
-        parent = "research"  
+		# pageRef points each entry at the page itself, so the Chinese menu links to the /zh/ pages.
+		[[languages.en.menus.main]]
+			name = "About"
+			identifier = "about"
+			weight = 100
+			pageRef = "/"
+		[[languages.en.menus.main]]
+			name = "Research"
+			identifier = "research"
+			weight = 200
+		[[languages.en.menus.main]]
+			name = "Dissipative dynamics"
+			weight = 210
+			pageRef = "/research/dissipative"
+			parent = "research"
+		[[languages.en.menus.main]]
+			name = "Spectral filters"
+			weight = 220
+			pageRef = "/research/filter"
+			parent = "research"
+		[[languages.en.menus.main]]
+			name = "Quantum simulation"
+			weight = 230
+			pageRef = "/research/qsim"
+			parent = "research"
+		[[languages.en.menus.main]]
+			name = "Bio"
+			identifier = "bio"
+			weight = 300
+			pageRef = "/bio"
 
-	[[menu.main]]
-        name = "Spectral filters"
-        weight = 220
-        url = "/research/filter"
-        parent = "research"  
+	[languages.zh]
+		weight = 2
+		locale = "zh-CN"
+		label = "中文"
+		title = "杨逸伦"
+		[languages.zh.params]
+			title = "杨逸伦"
+			author = "杨逸伦"
+			description = "杨逸伦，加州大学伯克利分校博士后，发展张量网络方法与量子算法，研究量子多体系统的热学与动力学性质。"
 
-    [[menu.main]]
-        name = "Quantum simulation"
-        weight = 230
-        url = "/research/qsim"
-        parent = "research"  
-
-	[[menu.main]]
-		name = "Bio"
-		identifier = "bio"
-		weight = 300
-		url = "/bio/"
+		[[languages.zh.menus.main]]
+			name = "关于"
+			identifier = "about"
+			weight = 100
+			pageRef = "/"
+		[[languages.zh.menus.main]]
+			name = "研究"
+			identifier = "research"
+			weight = 200
+		[[languages.zh.menus.main]]
+			name = "耗散动力学"
+			weight = 210
+			pageRef = "/research/dissipative"
+			parent = "research"
+		[[languages.zh.menus.main]]
+			name = "谱滤波器"
+			weight = 220
+			pageRef = "/research/filter"
+			parent = "research"
+		[[languages.zh.menus.main]]
+			name = "量子模拟"
+			weight = 230
+			pageRef = "/research/qsim"
+			parent = "research"
+		[[languages.zh.menus.main]]
+			name = "简历"
+			identifier = "bio"
+			weight = 300
+			pageRef = "/bio"
 
 [params]
-	title = "Yilun Yang"
-	author = "Yilun Yang"
-	description = "Yilun Yang, postdoctoral scholar at UC Berkeley, develops tensor-network methods and quantum algorithms to study thermal and dynamical properties of quantum many-body systems."
 	# Link-preview image (Open Graph / Twitter cards)
 	images = ["img/og-image.png"]
-    profilePicture = "img/cat-braket.png"
+	profilePicture = "img/cat-braket.png"
 	displayMode = "light"
-    math = true
+	math = true
 
 	favicon = "favicons/cat-braket.ico"
 
+	# Button labels come from i18n/ (keys "email" and "google-scholar"); title is the fallback.
 	[[params.socialIcons]]
 		icon = "email"
 		title = "Email"

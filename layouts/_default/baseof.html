@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ .Site.Language.Lang | default "en" }}" data-theme="{{ .Site.Params.displayMode | default "light" }}">
+<html lang="{{ site.Language.Locale | default site.Language.Lang }}" data-theme="{{ .Site.Params.displayMode | default "light" }}">
   {{ partial "head.html" . }}
   <body>
     <div class="site-shell">

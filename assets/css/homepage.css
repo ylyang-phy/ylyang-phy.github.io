@@ -140,55 +140,37 @@ hr {
 /* The artwork fills only the middle band of its square canvas; show just that band. */
 .profile__logo {
   display: block;
-  width: clamp(64px, 7.6vw, 94px);
+  width: clamp(74px, 8.8vw, 108px);
   height: auto;
   aspect-ratio: 2 / 1;
   object-fit: cover;
 }
 
-/*
-  "Name | Page title". Every item carries its separator on the left; the row is shifted left by
-  one separator and clipped, so an item that starts a line (the name, or a wrapped page title)
-  shows no bar.
-*/
+/* Page title beside the logo; below 900px it moves into the article as .page-title. */
 .profile__identity {
-  --sep: 14px;
-
   flex: 1 1 auto;
   min-width: 0;
-  overflow: hidden;
   text-align: left;
 }
 
-.profile__titles {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  row-gap: 2px;
-  margin-left: calc(-2 * var(--sep) - 1px);
-}
-
-.profile__title,
 .profile__page {
-  margin: 0 0 0 var(--sep);
-  padding-left: var(--sep);
-  border-left: 1px solid transparent;
+  margin: 0;
+  font-size: clamp(2rem, 2.2vw, 2.4rem);
+  font-weight: 550;
+  line-height: 1.25;
 }
 
-.profile__title {
-  display: block;
-  font-size: clamp(2.4rem, 2.9vw, 3rem);
-  font-weight: 650;
-  letter-spacing: 0.5px;
-  line-height: 1.15;
-  word-break: keep-all;
-}
-
-.profile__page {
-  border-left-color: var(--border-strong);
-  font-size: clamp(1.7rem, 1.9vw, 2rem);
-  font-weight: 500;
-  line-height: 1.3;
+/* Read by screen readers and search engines, not shown (the site name on the home page). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
 }
 
 /* In-page copy of the title, used only where the header cannot hold it. */
@@ -199,10 +181,6 @@ hr {
   font-weight: 650;
   letter-spacing: -0.2px;
   line-height: 1.15;
-}
-
-.profile__title a {
-  font-size: inherit;
 }
 
 .site-nav {
@@ -280,6 +258,15 @@ hr {
 
 .nav__icon-link .ai {
   font-size: 1.8rem;
+}
+
+/* Language switch: names the other language (中文 / EN), beside the theme toggle. */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .theme-toggle__icon {
@@ -964,12 +951,7 @@ hr {
   }
 
   .profile__logo {
-    width: clamp(48px, 16vw, 72px);
-  }
-
-  .profile__title {
-    font-size: clamp(1.6rem, 5vw, 2.4rem);
-    letter-spacing: 1px;
+    width: clamp(56px, 18vw, 82px);
   }
 
   .menu-toggle {

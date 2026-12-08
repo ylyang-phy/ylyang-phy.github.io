@@ -5,9 +5,10 @@
     place    location, shown after org     e.g. "Garching, Germany"
     note     optional comment, Markdown    e.g. "Advisor: Prof. Lin Lin"
     when     optional dates                e.g. "2020–2024"; a date column appears once any entry has one;
-                                           an entry running to "present" gets a filled marker
+                                           an entry running to "present" (至今) gets a filled marker
 */ -}}
-<li class="cv__item{{ if strings.Contains (.Get "when" | default "") "present" }} cv__item--current{{ end }}">
+{{- $when := .Get "when" | default "" }}
+<li class="cv__item{{ if or (strings.Contains $when "present") (strings.Contains $when "至今") }} cv__item--current{{ end }}">
   <span class="cv__when">{{ .Get "when" }}</span>
   <div class="cv__body">
     <p class="cv__title">{{ .Get "title" }}</p>

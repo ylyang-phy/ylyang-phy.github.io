@@ -4,14 +4,16 @@
     type="button"
     aria-controls="primary-navigation"
     aria-expanded="false"
-    aria-label="Open navigation"
+    aria-label="{{ i18n "open_navigation" }}"
+    data-label-open="{{ i18n "open_navigation" }}"
+    data-label-close="{{ i18n "close_navigation" }}"
   >
     <span></span>
     <span></span>
     <span></span>
   </button>
 
-  <nav class="nav" id="primary-navigation" aria-label="Primary navigation">
+  <nav class="nav" id="primary-navigation" aria-label="{{ i18n "primary_navigation" }}">
     <ul class="nav__primary">
       {{ $currentURL := strings.TrimSuffix "/" .RelPermalink }}
       {{ range .Site.Menus.main }}
@@ -49,9 +51,30 @@
       {{ end }}
     </ul>
 
-    <ul class="nav__controls" aria-label="Display controls">
+    <ul class="nav__controls" aria-label="{{ i18n "display_controls" }}">
+      {{- /*
+        One link per other language: to this page's translation where there is one, otherwise to
+        that language's home page.
+      */}}
+      {{- range site.Home.AllTranslations }}
+        {{- if ne .Language.Lang site.Language.Lang }}
+          {{- $lang := .Language.Lang }}
+          {{- $target := . }}
+          {{- range $.Translations }}{{ if eq .Language.Lang $lang }}{{ $target = . }}{{ end }}{{ end }}
+          <li>
+            <a
+              class="lang-switch"
+              href="{{ $target.RelPermalink }}"
+              hreflang="{{ $lang }}"
+              lang="{{ $lang }}"
+              aria-label="{{ i18n (printf "read_in_%s" $lang) }}"
+              title="{{ i18n (printf "read_in_%s" $lang) }}"
+            >{{ i18n (printf "lang_%s" $lang) }}</a>
+          </li>
+        {{- end }}
+      {{- end }}
       <li>
-        <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+        <button class="theme-toggle" type="button" aria-label="{{ i18n "switch_theme" }}" title="{{ i18n "switch_theme" }}">
           <span class="theme-toggle__icon" aria-hidden="true"></span>
         </button>
       </li>
