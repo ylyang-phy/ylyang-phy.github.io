@@ -750,6 +750,22 @@ hr {
   margin-block: 10px 20px;
 }
 
+/* Figure captions: the paragraph right after a figure, set off from the body text in a tinted box. */
+.content--research center > figure:has(+ p) {
+  margin-bottom: 6px;
+}
+
+.content--research center > figure + p {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 0 20px;
+  padding: 5px 14px;
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 1.4rem;
+  line-height: 1.55;
+}
+
 .content--research p:has(+ center > figure),
 .content--research .top-references:has(+ center > figure) > ul,
 .research-layout > .top-references > ul {

@@ -16,7 +16,7 @@ Under the eigenstate thermalization hypothesis (ETH), each energy eigenstate of 
 
 - - - 
 
-
+ 
 {{% reference-list %}}
 
 - [1] **Probing Thermalization through Spectral Analysis with Matrix Product Operators**
@@ -30,6 +30,11 @@ Under the eigenstate thermalization hypothesis (ETH), each energy eigenstate of 
   [Phys. Rev. B **106**, 024307 (2022) (**Editor&prime;s suggestion**)](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.106.024307)
 
 {{% /reference-list %}}
+
+<center>{{< figure src="/img/research_filter_thermalization.svg" width="600" >}} 
+
+Thermalization probes in 40-site chains. **Left:** non-integrable Ising model; **Right:** PXP model
+ </center>
 
 {{% research-description %}}
 
