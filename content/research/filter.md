@@ -38,7 +38,7 @@ Thermalization probes in 40-site chains. **Left:** non-integrable Ising model; *
 
 {{% research-description %}}
 
-The ***microcanonical ensemble*** at finite energy density plays a central role in many-body physics: comparing it with the canonical ensemble, for example, probes whether a system thermalizes. Yet few algorithms existed for computing microcanonical properties. We obtain them by filtering the maximally mixed state. In one dimension, the filter can be implemented efficiently with tensor networks via Chebyshev or Fourier expansions, and the approach also serves as an efficient quantum algorithm<sup>[5]</sup>.
+The ***microcanonical ensemble*** at finite energy density plays a central role in statistical physics: comparing it with the canonical ensemble, for example, probes whether a system thermalizes. Yet few algorithms existed for computing microcanonical properties in quantum many-body systems. We obtain them by filtering the maximally mixed state. In one dimension, the filter can be implemented efficiently with tensor networks via Chebyshev or Fourier expansions, and the approach also serves as an efficient quantum algorithm<sup>[5]</sup>.
 
 {{% /research-description %}}
 
