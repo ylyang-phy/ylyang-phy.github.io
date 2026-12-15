@@ -87,7 +87,7 @@ Scanning the filter center reconstructs the local density of states of an initia
 - [4] **Thermality of energy-filtered states**
   <br />
   <span style="color: salmon">***Y. Yang***</span>, *J. I. Cirac, and M. C. Bañuls*, 
-  [Phys. Rev. B **114**, 324304](https://link.aps.org/doi/10.1103/3x61-hcmr)
+  [Phys. Rev. B **114**, 324304 (2026)](https://link.aps.org/doi/10.1103/3x61-hcmr)
 
 {{% /reference-list %}}
 
