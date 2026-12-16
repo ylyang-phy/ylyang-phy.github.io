@@ -3,6 +3,8 @@
   font-family: "AR PL UKai CN";
   font-style: normal;
   font-weight: 700;
+  /* Match the ink height of 杨逸伦 to Yilun Yang in Inter. */
+  size-adjust: 110%;
   font-display: swap;
   src: url("../fonts/ar-pl-ukai/ar-pl-ukai-cn-title.ttf") format("truetype");
   unicode-range: U+4F26, U+6768, U+9038;
@@ -121,36 +123,9 @@ hr {
 .profile {
   display: flex;
   flex: 1 1 auto;
-  min-width: 0;
-}
-
-.profile__inner {
-  display: flex;
   align-items: center;
-  gap: clamp(10px, 1.4vw, 18px);
   min-width: 0;
   padding: 10px 30px;
-}
-
-.profile__logo-link {
-  flex: 0 0 auto;
-  line-height: 0;
-}
-
-/* The artwork fills only the middle band of its square canvas; show just that band. */
-.profile__logo {
-  display: block;
-  width: clamp(74px, 8.8vw, 108px);
-  height: auto;
-  aspect-ratio: 2 / 1;
-  object-fit: cover;
-}
-
-/* Page title beside the logo; below 900px it moves into the article as .page-title. */
-.profile__identity {
-  flex: 1 1 auto;
-  min-width: 0;
-  text-align: left;
 }
 
 .profile__page {
@@ -158,19 +133,6 @@ hr {
   font-size: clamp(2rem, 2.2vw, 2.4rem);
   font-weight: 550;
   line-height: 1.25;
-}
-
-/* Read by screen readers and search engines, not shown (the site name on the home page). */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  border: 0;
-  white-space: nowrap;
 }
 
 /* In-page copy of the title, used only where the header cannot hold it. */
@@ -403,7 +365,7 @@ hr {
   position: relative;
   container-type: inline-size;
   max-width: var(--measure);
-  margin-block: 32px 8px;
+  margin-block: 22px 8px;
   overflow: hidden;
   border-radius: 8px;
   color: #162f4a;
@@ -505,64 +467,178 @@ hr {
   max-width: 84rem;
 }
 
-.content--home h3,
 .content--bio h3 {
   margin-top: 44px;
 }
 
-.lead {
-  margin-bottom: 8px;
+.content--home {
+  --home-ink: light-dark(#173758, #deeeff);
+  --home-link: light-dark(#225d97, #a0d2ff);
 }
 
-.lead__text {
-  margin: 8px 0 18px;
-  font-size: 1.9rem;
-  line-height: 1.6;
+.content--home h2 {
+  margin-block: 32px 10px;
+  color: var(--home-ink);
+  font-size: 2.15rem;
+  letter-spacing: -0.02em;
 }
 
-.link-buttons {
+.content--home h2 + p {
+  margin-top: 0;
+  text-wrap: pretty;
+}
+
+/* About page name card */
+.name-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  container-type: inline-size;
+  padding-block: 10px 4px;
+}
+
+.content .name-card h1 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  margin: 0 0 22px;
+  color: var(--home-ink);
+  font-size: clamp(2.75rem, 6cqi, 4rem);
+  letter-spacing: -0.04em;
+}
+
+.name-card h1 span {
+  white-space: nowrap;
+}
+
+.name-card h1 span + span {
+  color: var(--home-link);
+}
+
+.name-card h1 span:lang(zh) {
+  font-family: "AR PL UKai CN", var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transform: translateY(0.15em);
+}
+
+.name-card ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
+  line-height: 1.5;
 }
 
-.content .link-buttons a {
-  display: inline-flex;
+.name-card a {
+  color: var(--home-link);
+  font-weight: 550;
+}
+
+.name-card a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.name-card__roles {
+  grid-column: 1;
+  gap: 4px 0;
+  font-size: clamp(1.55rem, 2.6cqi, 1.7rem);
+}
+
+.name-card__roles li + li::before {
+  content: "";
+  display: inline-block;
+  height: 0.9em;
+  margin-inline: 0.85em;
+  border-left: 1px solid var(--border-strong);
+  vertical-align: -0.08em;
+}
+
+.name-card .name-card__contact {
+  margin-top: clamp(12px, 3cqi, 18px);
+  gap: 0 clamp(14px, 4cqi, 26px);
+  font-size: clamp(1.4rem, 2.4cqi, 1.5rem);
+}
+
+.name-card__contact a {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  color: var(--text);
-  font-size: 1.45rem;
-  line-height: 1.4;
-  transition: border-color 0.15s, color 0.15s;
+  min-height: 32px;
+  gap: 0.5em;
+  color: var(--home-ink);
+  font-weight: 500;
 }
 
-.content .link-buttons a:hover,
-.content .link-buttons a:focus-visible {
-  border-color: var(--link);
-  color: var(--link);
+.name-card__contact svg,
+.name-card__contact .ai {
+  font-size: 1.25em;
+  color: var(--home-link);
 }
 
-.link-buttons svg {
-  width: 15px;
-  height: 15px;
-  fill: currentColor;
+.name-card__contact svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
 }
 
-.link-buttons .ai {
-  font-size: 1.6rem;
+/* The logo occupies the central band of its square canvas. */
+.name-card__logo {
+  grid-area: 1 / 2 / 4 / 3;
+  width: 24cqi;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
 }
 
-/* Chinese name in the home-page introduction */
-.name-zh {
-  font-family: "AR PL UKai CN", var(--font-sans);
-  font-weight: 700;
-  letter-spacing: 1px;
+@container (width < 580px) {
+  .name-card__roles {
+    flex-direction: column;
+  }
+
+  .name-card__roles li + li::before {
+    display: none;
+  }
+}
+
+@container (width < 450px) {
+  .name-card__contact {
+    grid-column: 1 / -1;
+  }
+
+  .name-card__logo {
+    grid-row: 1 / 3;
+  }
+}
+
+@container (width < 340px) {
+  .content .name-card h1 {
+    grid-column: 1 / -1;
+    font-size: min(11cqi, 2.9rem);
+  }
+
+  .name-card__logo {
+    grid-row: 2;
+    width: min(29cqi, 100cqi - 20.5rem);
+  }
+}
+
+@container (width < 265px) {
+  .name-card__roles {
+    grid-column: 1 / -1;
+  }
+
+  .name-card__contact {
+    grid-column: 1;
+  }
+
+  .name-card__logo {
+    grid-row: 3;
+    width: 24cqi;
+  }
 }
 
 /* Bio page */
@@ -992,7 +1068,7 @@ hr {
 }
 
 @media screen and (max-width: 900px) {
-  .profile__page {
+  h1.profile__page {
     display: none;
   }
 
@@ -1095,12 +1171,8 @@ hr {
     width: 92%;
   }
 
-  .profile__inner {
+  .profile {
     padding-inline: 12px;
-  }
-
-  .profile__logo {
-    width: clamp(56px, 18vw, 82px);
   }
 
   .menu-toggle {
