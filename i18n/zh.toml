@@ -21,3 +21,12 @@ google-scholar = "Google Scholar"
 page_not_found = "页面不存在"
 page_not_found_text = "您访问的页面不存在。"
 return_home = "返回首页"
+
+map_description = "张量网络和量子线路指向一组相互作用的自旋。下方三个研究主题分别展示窄带能量滤波、振荡趋于平衡和沿能级逐步冷却的过程。"
+map_network = "张量网络"
+map_system = "量子多体系统"
+map_circuit = "量子算法"
+
+work_algorithm = "量子算法"
+work_tensor = "张量网络算法"
+work_theory = "理论"

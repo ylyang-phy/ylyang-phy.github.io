@@ -15,5 +15,4 @@ description: "杨逸伦，加州大学伯克利分校博士后，发展张量网
 
 以往的工作详见研究页面。
 
-{{< inline-svg src="img/research-overview-zh.svg" class="research-overview research-overview--wide" >}}
-{{< inline-svg src="img/research-overview-tall-zh.svg" class="research-overview research-overview--tall" >}}
+{{< research-map >}}

@@ -3,8 +3,8 @@ title: "耗散动力学"
 date: 2026-06-30
 ---
 
-## 现实条件下的耗散冷却
----
+## 现实条件下的耗散冷却 {work="algorithm"}
+
 {{% reference-list %}}
 
 - [1] **Dissipative phase decision without ground-state preparation**
@@ -20,14 +20,8 @@ date: 2026-06-30
 
 {{% /research-description %}}
 
-<br>
-<p class="clearboth">
-	&nbsp;
-</p>
+## 耗散动力学的经典模拟 {work="tensor"}
 
-
-## 耗散动力学的经典模拟
----
 {{% reference-list %}}
 
 - [2] **Gauged optimization of locally purified density operators**
@@ -43,19 +37,7 @@ date: 2026-06-30
 
 {{% /research-description %}}
 
-<br>
-<p class="clearboth">
-	&nbsp;
-</p>
-
-
 ### 参考文献
----
 
 - [3] *Z. Ding, C.-F. Chen and L. Lin*, [Phys. Rev. Research **6**, 033147 (2024)](https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.6.033147)
 - [4] *Y. Zhan, et al.*, [Phys. Rev. **X** 16, 011004](https://journals.aps.org/prx/abstract/10.1103/wzb3-dbg9)
-
-<br>
-<p class="clearboth">
-	&nbsp;
-</p>

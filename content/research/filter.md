@@ -1,22 +1,18 @@
 ---
-title: "Spectral analysis with energy filters"
+title: "Spectral properties"
 date: 2025-10-08
 ---
 
-Under the eigenstate thermalization hypothesis (ETH), each energy eigenstate of a quantum many-body system locally resembles a thermal state. States that are easy to prepare, such as product states or the maximally mixed state, instead have an extensive energy variance that obscures thermal properties. ***Spectral filters*** suppress the weight of eigenstates away from a target energy. We use Gaussian filters to probe spectral properties of many-body systems, with applications to thermalization and quantum phase transitions.
+The eigenstate thermalization hypothesis (ETH) predicts that individual energy eigenstates are locally thermal. Broad energy distributions in easily prepared states can mask this behavior. We use Gaussian ***spectral filters*** to study thermalization and quantum phase transitions within a narrow energy window.
 
 
 <center>{{< figure src="/img/research_filtering.svg" width="700" >}} 
 
 **Left:** filtering a pure state; **Right:** filtering the maximally mixed state
  </center>
-<br />
 
-## Probing thermalization with spectral filters
+## Probing thermalization with spectral filters {work="tensor"}
 
-- - - 
-
- 
 {{% reference-list %}}
 
 - [1] **Probing Thermalization through Spectral Analysis with Matrix Product Operators**
@@ -42,17 +38,7 @@ The ***microcanonical ensemble*** at finite energy density plays a central role 
 
 {{% /research-description %}}
 
-<br>
-<p class="clearboth">
-	&nbsp;
-</p>
-
-
-
-## Measuring degeneracies with spectral filters
-
----
-
+## Measuring degeneracies with spectral filters {work="algorithm"}
 
 {{% reference-list %}}
 
@@ -71,16 +57,7 @@ Scanning the filter center reconstructs the local density of states of an initia
 
 {{% /research-description %}}
 
-<br>
-<p class="clearboth">
-	&nbsp;
-</p>
-
-
-
-## How thermal is a filtered state?
-
-- - - 
+## How thermal is a filtered state? {work="theory"}
 
 {{% reference-list %}}
 
@@ -99,21 +76,7 @@ A filter of width \(\delta\) exponentially small in system size turns a pure sta
 
 {{% /research-description %}}
 
-<br>
-<p class="clearboth">
-	&nbsp;
-</p>
-
-
-
-
-### *References*
----
+### References
 
 - [5] *S. Lu, M. C. Bañuls, and J. I. Cirac*, [PRX Quantum **2**, 020321 (2021)](https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.2.020321)
 - [6] *Z. Ding, et al.*, [Quantum 8, 1487 (2024)](https://quantum-journal.org/papers/q-2024-10-02-1487/)
-
-<br>
-<p class="clearboth">
-	&nbsp;
-</p>

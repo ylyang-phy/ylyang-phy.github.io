@@ -397,28 +397,100 @@ hr {
   height: auto;
 }
 
-.content figure.research-overview {
-  margin-block: 32px 8px;
-}
-
-/* Two layouts of the overview figure: wide for desktop, stacked for phones. */
-.content figure.research-overview--wide {
+/* One illustration with localized text and three links over its lower panels. */
+.content figure.research-map {
+  --map-accent: #075e92;
+  position: relative;
+  container-type: inline-size;
   max-width: var(--measure);
+  margin-block: 32px 8px;
+  overflow: hidden;
+  border-radius: 8px;
+  color: #162f4a;
+  background: #e8f1fa;
 }
 
-.content figure.research-overview--tall {
+:root[data-theme="dark"] .research-map {
+  --map-accent: #73dbff;
+  color: #fff;
+  background: #071226;
+}
+
+:root[data-theme="dark"] .research-map__light,
+:root:not([data-theme="dark"]) .research-map__dark {
   display: none;
-  max-width: 460px;
+}
+
+.research-map figcaption {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 15% 44% 41%;
+  align-items: center;
+  font-size: 2.04cqi;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.research-map a {
+  grid-row: 3;
+  align-self: stretch;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: .38em;
+  padding-bottom: 2.5cqi;
+  color: inherit;
+  font-weight: 500;
+}
+
+.research-map a [aria-hidden] {
+  color: var(--map-accent);
+}
+
+.research-map a:is(:hover, :focus-visible) {
+  background: linear-gradient(transparent, rgb(67 176 255 / 18%));
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.research-map a:focus-visible {
+  outline: 2px solid var(--map-accent);
+  outline-offset: -4px;
 }
 
 @media screen and (max-width: 640px) {
-  .content figure.research-overview--wide {
-    display: none;
+  .content figure.research-map {
+    max-width: 460px;
   }
 
-  .content figure.research-overview--tall {
-    display: block;
+  .research-map figcaption {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 8% 20% 7% 19.5% repeat(3, 1fr);
+    font-size: 4.25cqi;
   }
+
+  .research-map__system {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+
+  .research-map__network,
+  .research-map__circuit {
+    grid-row: 3;
+  }
+
+  .research-map a {
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5% 0 55%;
+    text-align: left;
+  }
+
+  .research-map a:nth-of-type(1) { grid-row: 5; }
+  .research-map a:nth-of-type(2) { grid-row: 6; }
+  .research-map a:nth-of-type(3) { grid-row: 7; }
 }
 
 /* Home and bio: one readable text column, centred in the page. */
@@ -592,7 +664,7 @@ hr {
   font-size: 1.5rem;
 }
 
-:root[data-theme="dark"] .content figure img {
+:root[data-theme="dark"] .content figure:not(.research-map) img {
   filter: invert(1) hue-rotate(180deg);
   mix-blend-mode: screen;
 }
@@ -740,8 +812,16 @@ hr {
 
 /* Research pages: one readable column, figures centred in it. */
 .content--research {
+  --section-ink: #203f64;
+  --section-line: #d4e0ed;
+  --section-gap: clamp(36px, 5vw, 52px);
   max-width: 76rem;
   margin-inline: max(30px, calc((100% - 76rem) / 2));
+}
+
+:root[data-theme="dark"] .content--research {
+  --section-ink: #c3dfff;
+  --section-line: #394f62;
 }
 
 /* A figure sits close to the citation or paragraph above it: that element gives up its
@@ -767,29 +847,84 @@ hr {
 }
 
 .content--research p:has(+ center > figure),
+.content--research center:has(+ h2) > figure + p,
 .content--research .top-references:has(+ center > figure) > ul,
 .research-layout > .top-references > ul {
   margin-bottom: 0;
 }
 
-.content--research h2 {
-  margin-top: 48px;
+.content--research > h2 {
+  margin: var(--section-gap) 0 16px;
+  padding-inline-start: 0.6em;
+  border-inline-start: 3px solid var(--link);
+  color: var(--section-ink);
+  font-size: 2.35rem;
+  font-weight: 625;
+  line-height: 1.3;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+  break-after: avoid;
 }
+
+.content--research > h2:lang(zh) {
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+/* Keep the method and subtitle together, even when the subtitle wraps. */
+.work-label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.work-label--algorithm { color: light-dark(#305e9e, #94c6ff); }
+.work-label--tensor { color: light-dark(#096e65, #78dace); }
+.work-label--theory { color: light-dark(#734195, #d3b0f6); }
+
+.work-label::before,
+.work-label::after {
+  opacity: 0.75;
+  font-weight: 500;
+}
+
+.work-label::before { content: "[\2009"; }
+.work-label::after { content: "\2009]"; }
 
 /* A page that opens with a section heading needs no extra space above it. */
 .content--research > .page-title + h2 {
   margin-top: 8px;
 }
 
+.content--research > h3 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: var(--section-gap) 0 14px;
+  color: var(--section-ink);
+  font-size: 1.8rem;
+  break-after: avoid;
+}
+
+.content--research > h3::after {
+  flex: 1;
+  height: 1px;
+  background: var(--section-line);
+  content: "";
+}
+
 /* Reference lists (per-section and the closing "References"): numbered, no bullets. */
 .top-references > ul,
-.content--research h3 + hr + ul {
+.content--research h3 + ul {
   padding-left: 0;
   list-style: none;
 }
 
 .top-references li,
-.content--research h3 + hr + ul > li {
+.content--research h3 + ul > li {
   padding-left: 1.45em;
   text-indent: -1.45em;
 }
@@ -808,7 +943,6 @@ hr {
   column-gap: 36px;
   row-gap: 10px;
   align-items: start;
-  margin-bottom: 48px;
 }
 
 .research-layout--image-left {
@@ -874,7 +1008,6 @@ hr {
       "figure"
       "text";
     row-gap: 10px;
-    margin-bottom: 40px;
   }
 }
 
@@ -988,10 +1121,6 @@ hr {
 
   .content h2 {
     font-size: 2rem;
-  }
-
-  .content--research h2 {
-    margin-top: 36px;
   }
 }
 

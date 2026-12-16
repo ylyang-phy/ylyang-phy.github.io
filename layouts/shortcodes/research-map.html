@@ -1,0 +1,23 @@
+<figure class="research-map">
+  {{- /* Lazy loading lets the browser skip the hidden theme. */}}
+  {{ range $theme, $suffix := dict "light" "-light" "dark" "" }}
+    {{- $wide := resources.Get (printf "img/research-map%s.webp" $suffix) | fingerprint -}}
+    {{- $tall := resources.Get (printf "img/research-map-tall%s.webp" $suffix) | fingerprint -}}
+    <picture class="research-map__{{ $theme }}">
+      <source media="(max-width: 640px)" srcset="{{ $tall.RelPermalink }}" width="{{ $tall.Width }}" height="{{ $tall.Height }}">
+      <img src="{{ $wide.RelPermalink }}" width="{{ $wide.Width }}" height="{{ $wide.Height }}" alt="{{ i18n "map_description" }}" loading="lazy">
+    </picture>
+  {{ end }}
+  <figcaption>
+    <span class="research-map__network">{{ i18n "map_network" }}</span>
+    <span class="research-map__system">{{ i18n "map_system" }}</span>
+    <span class="research-map__circuit">{{ i18n "map_circuit" }}</span>
+    {{ range slice "filter" "qsim" "dissipative" }}
+      {{ $page := site.GetPage (printf "/research/%s" .) }}
+      <a href="{{ $page.RelPermalink }}">
+        <span>{{ $page.Title }}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    {{ end }}
+  </figcaption>
+</figure>

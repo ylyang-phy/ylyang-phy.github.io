@@ -31,19 +31,16 @@ pluralizeListTitles = false
 			identifier = "research"
 			weight = 200
 		[[languages.en.menus.main]]
-			name = "Dissipative dynamics"
 			weight = 210
-			pageRef = "/research/dissipative"
-			parent = "research"
-		[[languages.en.menus.main]]
-			name = "Spectral filters"
-			weight = 220
 			pageRef = "/research/filter"
 			parent = "research"
 		[[languages.en.menus.main]]
-			name = "Quantum simulation"
-			weight = 230
+			weight = 220
 			pageRef = "/research/qsim"
+			parent = "research"
+		[[languages.en.menus.main]]
+			weight = 230
+			pageRef = "/research/dissipative"
 			parent = "research"
 		[[languages.en.menus.main]]
 			name = "Bio"
@@ -71,19 +68,16 @@ pluralizeListTitles = false
 			identifier = "research"
 			weight = 200
 		[[languages.zh.menus.main]]
-			name = "耗散动力学"
 			weight = 210
-			pageRef = "/research/dissipative"
-			parent = "research"
-		[[languages.zh.menus.main]]
-			name = "谱滤波器"
-			weight = 220
 			pageRef = "/research/filter"
 			parent = "research"
 		[[languages.zh.menus.main]]
-			name = "量子模拟"
-			weight = 230
+			weight = 220
 			pageRef = "/research/qsim"
+			parent = "research"
+		[[languages.zh.menus.main]]
+			weight = 230
+			pageRef = "/research/dissipative"
 			parent = "research"
 		[[languages.zh.menus.main]]
 			name = "简历"

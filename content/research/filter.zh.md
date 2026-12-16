@@ -1,5 +1,5 @@
 ---
-title: "基于能量滤波器的谱分析"
+title: "谱性质"
 date: 2025-10-08
 ---
 
@@ -10,12 +10,8 @@ date: 2025-10-08
 
 **左**：对纯态滤波；**右**：对最大混合态滤波
  </center>
-<br />
 
-## 用谱滤波器探测热化
-
-- - - 
-
+## 用谱滤波器探测热化 {work="tensor"}
 
 {{% reference-list %}}
 
@@ -42,17 +38,7 @@ date: 2025-10-08
 
 {{% /research-description %}}
 
-<br>
-<p class="clearboth">
-	&nbsp;
-</p>
-
-
-
-## 用谱滤波器测量简并度
-
----
-
+## 用谱滤波器测量简并度 {work="algorithm"}
 
 {{% reference-list %}}
 
@@ -71,16 +57,7 @@ date: 2025-10-08
 
 {{% /research-description %}}
 
-<br>
-<p class="clearboth">
-	&nbsp;
-</p>
-
-
-
-## 滤波态有多“热”？
-
-- - - 
+## 滤波态有多“热”？ {work="theory"}
 
 {{% reference-list %}}
 
@@ -99,21 +76,7 @@ date: 2025-10-08
 
 {{% /research-description %}}
 
-<br>
-<p class="clearboth">
-	&nbsp;
-</p>
-
-
-
-
 ### 参考文献
----
 
 - [5] *S. Lu, M. C. Bañuls, and J. I. Cirac*, [PRX Quantum **2**, 020321 (2021)](https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.2.020321)
 - [6] *Z. Ding, et al.*, [Quantum 8, 1487 (2024)](https://quantum-journal.org/papers/q-2024-10-02-1487/)
-
-<br>
-<p class="clearboth">
-	&nbsp;
-</p>

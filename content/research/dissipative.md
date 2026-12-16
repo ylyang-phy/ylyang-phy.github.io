@@ -3,8 +3,8 @@ title: "Dissipative dynamics"
 date: 2026-06-30
 ---
 
-## Dissipative cooling in a realistic setting
----
+## Dissipative cooling in a realistic setting {work="algorithm"}
+
 {{% reference-list %}}
 
 - [1] **Dissipative phase decision without ground-state preparation**
@@ -20,14 +20,8 @@ Dissipative dynamics offers a promising route to preparing thermal and ground st
 
 {{% /research-description %}}
 
-<br>
-<p class="clearboth">
-	&nbsp;
-</p>
+## Classical simulation of dissipative dynamics {work="tensor"}
 
-
-## Classical simulation of dissipative dynamics
----
 {{% reference-list %}}
 
 - [2] **Gauged optimization of locally purified density operators**
@@ -43,19 +37,7 @@ Classically assessing dissipative quantum algorithms in large systems requires s
 
 {{% /research-description %}}
 
-<br>
-<p class="clearboth">
-	&nbsp;
-</p>
-
-
-### *References*
----
+### References
 
 - [3] *Z. Ding, C.-F. Chen and L. Lin*, [Phys. Rev. Research **6**, 033147 (2024)](https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.6.033147)
 - [4] *Y. Zhan, et al.*, [Phys. Rev. **X** 16, 011004](https://journals.aps.org/prx/abstract/10.1103/wzb3-dbg9)
-
-<br>
-<p class="clearboth">
-	&nbsp;
-</p>

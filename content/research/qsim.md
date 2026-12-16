@@ -1,11 +1,10 @@
 ---
-title: "Quantum simulation protocols"
+title: "Unitary dynamics"
 date: 2024-05-28
 
 --- 
 
-## Ancilla-free measurement of complex quantum amplitudes
-- - -
+## Ancilla-free measurement of complex quantum amplitudes {work="algorithm"}
 
 {{% container image="right" %}}
 
@@ -29,8 +28,7 @@ The Loschmidt amplitude \( \langle \psi' | e^{-iHt} |\psi \rangle \) appears in 
 
 {{% /container %}}
 
-## Error-mitigated digital quantum simulation of thermalization
-- - -
+## Error-mitigated digital quantum simulation of thermalization {work="algorithm"}
 
 {{% container image="left" %}}
 

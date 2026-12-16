@@ -1,11 +1,10 @@
 ---
-title: "量子模拟方案"
+title: "幺正动力学"
 date: 2024-05-28
 
 --- 
 
-## 无需辅助比特的复量子振幅测量
-- - -
+## 无需辅助比特的复量子振幅测量 {work="algorithm"}
 
 {{% container image="right" %}}
 
@@ -29,8 +28,7 @@ Loschmidt 振幅 \( \langle \psi' | e^{-iHt} |\psi \rangle \) 出现在许多量
 
 {{% /container %}}
 
-## 热化过程的误差缓解数字量子模拟
-- - -
+## 热化过程的误差缓解数字量子模拟 {work="algorithm"}
 
 {{% container image="left" %}}
 

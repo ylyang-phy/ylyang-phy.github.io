@@ -1,0 +1,6 @@
+<h{{ .Level }} id="{{ .Anchor }}">
+  {{- with .Attributes.work }}
+    <span class="work-label work-label--{{ . }}">{{ i18n (printf "work_%s" .) }}</span>
+  {{ end -}}
+  {{ .Text -}}
+</h{{ .Level }}>

@@ -22,3 +22,12 @@ google-scholar = "Google Scholar"
 page_not_found = "Page not found"
 page_not_found_text = "The requested page does not exist."
 return_home = "Return home"
+
+map_description = "Tensor networks and quantum circuits point toward a cluster of interacting spins. The three research topics below show a narrow energy filter, oscillations approaching equilibrium and a cascade of energy levels."
+map_network = "Tensor networks"
+map_system = "Quantum many-body systems"
+map_circuit = "Quantum algorithms"
+
+work_algorithm = "Quantum Algorithm"
+work_tensor = "Tensor Network Algorithm"
+work_theory = "Theory"
