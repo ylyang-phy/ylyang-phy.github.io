@@ -1,6 +1,11 @@
 # 中文页面的界面文字；与 en.toml 的键一一对应。
 
 on_this_page = "本页内容"
+publications = "相关论文"
+paper_code = "GitHub 代码"
+research_topics = "研究方向"
+previous_topic = "上一研究方向"
+next_topic = "下一研究方向"
 site_identity = "网站标识"
 home = "首页"
 logo_alt = "{{ .Name }}的标志"

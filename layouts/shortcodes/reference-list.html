@@ -1,3 +1,27 @@
-<div class="top-references">
-  {{ .Inner }}
-</div>
+{{- $papers := index hugo.Data.papers .Page.File.ContentBaseName -}}
+<ol class="top-references" aria-label="{{ i18n "publications" }}">
+  {{- range .Params }}
+    {{- $number := int . }}
+    {{- $paper := index $papers (sub $number 1) }}
+    <li class="paper" value="{{ $number }}" lang="en">
+      <span class="paper__number" aria-hidden="true">[{{ $number }}]</span>
+      <div>
+        <cite>{{ $paper.title }}</cite>
+        <div class="paper__authors">
+          {{- range $i, $author := $paper.authors -}}
+            {{- if $i }}, {{ end -}}
+            {{- $name := strings.TrimSuffix "*" $author -}}
+            {{- if eq $name "Y. Yang" }}<strong>{{ $name }}</strong>{{ else }}{{ $name }}{{ end -}}
+            {{- if strings.HasSuffix $author "*" }}<sup>*</sup>{{ end -}}
+          {{- end -}}
+        </div>
+        <div class="paper__venue">
+          <a href="{{ $paper.url }}" target="_blank" rel="noopener">{{ $paper.venue | markdownify }}</a>
+          <time datetime="{{ $paper.year }}">({{ $paper.year }})</time>
+          {{- with $paper.note }} · <span>{{ . }}</span>{{ end }}
+          {{- with $paper.code }} · <a href="{{ . }}" target="_blank" rel="noopener" lang="{{ site.Language.Lang }}">{{ i18n "paper_code" }}</a>{{ end }}
+        </div>
+      </div>
+    </li>
+  {{- end }}
+</ol>

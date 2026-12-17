@@ -3,53 +3,25 @@ title: "Spectral properties"
 date: 2025-10-08
 ---
 
-The eigenstate thermalization hypothesis (ETH) predicts that individual energy eigenstates are locally thermal. Broad energy distributions in easily prepared states can mask this behavior. We use Gaussian ***spectral filters*** to study thermalization and quantum phase transitions within a narrow energy window.
-
-
-<center>{{< figure src="/img/research_filtering.svg" width="700" >}} 
-
-**Left:** filtering a pure state; **Right:** filtering the maximally mixed state
- </center>
-
 ## Probing thermalization with spectral filters {work="tensor"}
 
-{{% reference-list %}}
+{{< reference-list 1 2 >}}
 
-- [1] **Probing Thermalization through Spectral Analysis with Matrix Product Operators**
-  <br />
-  <span style="color: salmon">***Y. Yang***</span>, *S. Iblisdir, J. I. Cirac, and M. C. Bañuls*, 
- [Phys. Rev. Lett. **124**, 100602 (2020)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.124.100602)
+{{< plot src="filtering" width=700 alt="The filter narrows each energy distribution around the target energy E." caption="Gaussian filtering of a pure state **(left)** and the maximally mixed state **(right)**." >}}
 
-- [2] **Classical algorithms for many-body quantum systems at finite energies**
-  <br />
-  <span style="color: salmon">***Y. Yang***</span>, *J. I. Cirac, and M. C. Bañuls*, 
-  [Phys. Rev. B **106**, 024307 (2022) (**Editor&prime;s suggestion**)](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.106.024307)
-
-{{% /reference-list %}}
-
-<center>{{< figure src="/img/research_filter_thermalization.svg" width="600" >}} 
-
-Thermalization probes in 40-site chains. **Left:** non-integrable Ising model; **Right:** PXP model
- </center>
+{{< plot src="filter_thermalization" width=660 alt="Local observables plotted against energy for different initial states." caption="Thermalization in the nonintegrable Ising chain **(left)** and the PXP chain **(right)**." >}}
 
 {{% research-description %}}
 
-The ***microcanonical ensemble*** at finite energy density plays a central role in statistical physics: comparing it with the canonical ensemble, for example, probes whether a system thermalizes. Yet few algorithms existed for computing microcanonical properties in quantum many-body systems. We obtain them by filtering the maximally mixed state. In one dimension, the filter can be implemented efficiently with tensor networks via Chebyshev or Fourier expansions, and the approach also serves as an efficient quantum algorithm<sup>[5]</sup>.
+The eigenstate thermalization hypothesis (ETH) predicts that individual energy eigenstates are locally thermal. Easily prepared states, such as product states, often have broad energy distributions that can mask this behavior. We apply Gaussian ***spectral filters*** to the maximally mixed state to estimate ***microcanonical*** averages within a narrow energy window. These averages let us probe thermalization and quantum phase transitions. The filters can be implemented efficiently with tensor networks in one dimension or with a quantum algorithm<sup>[5]</sup>.
 
 {{% /research-description %}}
 
 ## Measuring degeneracies with spectral filters {work="algorithm"}
 
-{{% reference-list %}}
+{{< reference-list 3 >}}
 
-- [3] **Quantum Filtering and Analysis of Multiplicities in Eigenvalue Spectra**
-  <br />
-  *Z. Ding, L. Lin*, <span style="color: salmon">***Y. Yang***</span>, *R. Zhang*, 
-  [PRX Quantum **7**, 020318 (2026)](https://journals.aps.org/prxquantum/abstract/10.1103/jch7-734h?__cf_chl_f_tk=sKJFkP7ctrMyXMAHiWL0JBW7sEzwVUovutH5RnDyLIE-1782840710-1.0.1.1-PCGfAPr3GKGzD.V6eOoV.INx8hcBmtzVE3hfLfgSlI4)
-
-{{% /reference-list %}}
-
-<center>{{< figure src="/img/research_QFAMES.svg" width="600" >}} </center>
+{{< plot src="QFAMES" width=680 alt="A generalized Hadamard test supplies the data for a classical algorithm that estimates eigenvalue multiplicities." >}}
 
 {{% research-description %}}
 
@@ -59,20 +31,13 @@ Scanning the filter center reconstructs the local density of states of an initia
 
 ## How thermal is a filtered state? {work="theory"}
 
-{{% reference-list %}}
+{{< reference-list 4 >}}
 
-- [4] **Thermality of energy-filtered states**
-  <br />
-  <span style="color: salmon">***Y. Yang***</span>, *J. I. Cirac, and M. C. Bañuls*, 
-  [Phys. Rev. B **114**, 324304 (2026)](https://link.aps.org/doi/10.1103/3x61-hcmr)
-
-{{% /reference-list %}}
-
-<center>{{< figure src="/img/research_filter_thermality.svg" width="800" >}} </center>
+{{< plot src="filter_thermality" width=760 alt="Trace distance decreases as the filter narrows. A dashed line shows the square-root scaling for comparison." >}}
 
 {{% research-description %}}
 
-A filter of width \(\delta\) exponentially small in system size turns a pure state into an energy eigenstate, which is locally thermal under ETH. Can \(\delta\) be larger? We answer this by extending spectral filters to Floquet dynamics, where the Rényi-\(\alpha\) entanglement entropies of filtered states can be computed analytically: they differ for different \(\alpha\) and are only logarithmic in \(1/\delta\) for \(\alpha > 1\). Assuming Floquet ETH, local observables deviate from their thermal values by at most \(\mathcal{O}(\sqrt{\delta})\). A mapping between Floquet- and Hamiltonian-filtered states carries these results over to the Hamiltonian setting.
+When we filter a pure state, how small must the filter width \(\delta\) be to observe thermal behavior in local measurements? By connecting spectral filters to Floquet dynamics, we show that under Floquet ETH, local observables deviate from their thermal values by at most \(\mathcal{O}(\sqrt{\delta})\). We extend this bound to Hamiltonian systems by establishing a mapping between Floquet- and Hamiltonian-filtered states.
 
 {{% /research-description %}}
 

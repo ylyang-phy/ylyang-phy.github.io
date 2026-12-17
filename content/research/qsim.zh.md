@@ -1,22 +1,16 @@
 ---
 title: "幺正动力学"
 date: 2024-05-28
-
---- 
+---
 
 ## 无需辅助比特的复量子振幅测量 {work="algorithm"}
 
 {{% container image="right" %}}
 
-{{% reference-list %}}
-
-- [1] **Phase-Sensitive Quantum Measurement without Controlled Operations**
-<br /> <span style="color: salmon">***Y. Yang***</span>, *A. Christianen, M. C. Bañuls, D. S. Wild, and J. I. Cirac*,  [Phys. Rev. Lett. **132**, 220601 (2024)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.132.220601)
-
-{{% /reference-list %}}
+{{< reference-list 1 >}}
 
 {{% columns float=right %}}
-{{< figure src="/img/research_PSQM.svg" >}}
+{{< plot src="PSQM" alt="时间演化线路和 Loschmidt 振幅的相位重构。" >}}
 
 {{% /columns %}}
 
@@ -32,16 +26,10 @@ Loschmidt 振幅 \( \langle \psi' | e^{-iHt} |\psi \rangle \) 出现在许多量
 
 {{% container image="left" %}}
 
-{{% reference-list %}}
-
-- [2] **Simulating Prethermalization Using Near-Term Quantum Computers**
-<br />
-<span style="color: salmon">***Y. Yang***</span>, *A. Christianen, S. Coll-Vinent, V. Smelyanskiy, M. C. Bañuls, T. E. O&prime;Brien, D. S. Wild, and J. I. Cirac*, [PRX Quantum **4**, 030320 (2023)](https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.4.030320)
-
-{{% /reference-list %}}
+{{< reference-list 2 >}}
 
 {{% columns float=left %}}
-{{< figure src="/img/research_PEVP.svg" >}}
+{{< plot src="PEVP" alt="预热化区域与实验可及的 Trotter 步长和演化时间范围的重叠。" >}}
 
 {{% /columns %}}
 

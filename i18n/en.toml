@@ -1,6 +1,11 @@
 # Interface text of the English pages. zh.toml holds the same keys in Chinese.
 
 on_this_page = "On this page"
+publications = "Publications"
+paper_code = "Code on GitHub"
+research_topics = "Research topics"
+previous_topic = "Previous topic"
+next_topic = "Next topic"
 site_identity = "Site identity"
 home = "Home"
 logo_alt = "{{ .Name }} logo"

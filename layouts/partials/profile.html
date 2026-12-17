@@ -1,10 +1,5 @@
-<section class="profile" aria-label="{{ i18n "site_identity" }}">
-  {{ if .IsHome }}
-    {{- /* The name card supplies the home page's h1. */}}
-    {{- range where site.Menus.main "Identifier" "about" }}
-      <p class="profile__page">{{ .Name }}</p>
-    {{- end }}
-  {{ else if and .Title (ne .Kind "404") }}
+{{- if and .Title (not .IsHome) (ne .Params.class "bio") (ne .Kind "404") }}
+  <section class="profile" aria-label="{{ i18n "site_identity" }}">
     <h1 class="profile__page">{{ .Title }}</h1>
-  {{ end }}
-</section>
+  </section>
+{{- end }}

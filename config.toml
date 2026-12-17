@@ -8,6 +8,19 @@ defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
 pluralizeListTitles = false
 
+# Copy the fonts, icons and PNGs directly. The plot shortcode publishes only
+# the paper SVGs used in the content, with the common figure styles embedded.
+[[module.mounts]]
+  source = "static"
+  target = "static"
+  files = ["fonts/**", "favicons/**", "img/*.png"]
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+[[module.mounts]]
+  source = "static/img"
+  target = "assets/plots"
+  files = ["research_*.svg"]
 
 [languages]
 	[languages.en]
@@ -90,7 +103,6 @@ pluralizeListTitles = false
 	images = ["img/og-image.png"]
 	profilePicture = "img/cat-braket.png"
 	displayMode = "light"
-	math = true
 
 	favicon = "favicons/cat-braket.ico"
 

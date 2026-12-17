@@ -1,0 +1,17 @@
+{{- /* External SVGs cannot inherit page CSS. Keep the original paths and public
+       URLs, and embed the shared plot styles once at build time. */ -}}
+{{- $name := .Get "src" -}}
+{{- $file := printf "research_%s.svg" $name -}}
+{{- $source := resources.Get (printf "plots/%s" $file) -}}
+{{- $style := resources.Get "css/plots.css" | minify -}}
+{{- $opening := printf `<svg class="%s"` $name -}}
+{{- $svg := replace $source.Content "<svg" $opening 1 -}}
+{{- $svg = replace $svg "<defs>" (printf "<style>%s</style><defs>" $style.Content) 1 -}}
+{{- $asset := resources.FromString (printf "img/%s" $file) $svg -}}
+{{- $box := split (index (findRESubmatch `viewBox="([^"]+)"` $svg) 0 1) " " -}}
+{{- $width := .Get "width" | default 760 -}}
+{{- $height := math.Round (div (mul $width (float (index $box 3))) (float (index $box 2))) -}}
+<figure class="research-plot">
+  <img src="{{ $asset.RelPermalink }}" width="{{ $width }}" height="{{ $height }}" alt="{{ .Get "alt" }}" loading="lazy" decoding="async">
+  {{ with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

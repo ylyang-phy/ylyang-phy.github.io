@@ -1,0 +1,58 @@
+/* The PDF and TikZ exports contain outlined glyphs. Use one ink for those
+   outlines and the axes, and match each series to its legend and markers. */
+:root {
+  --ink: #20344a;
+  --blue: #2066a6;
+  --red: #bc4535;
+  --orange: #bc590d;
+  --green: #107962;
+  --gold: #835e19;
+  color: var(--ink);
+  fill: currentColor;
+}
+
+[fill="#262626"] { fill: var(--ink); }
+[stroke="#000"], [stroke="#262626"], [stroke="#333"] { stroke: var(--ink); }
+
+[fill="#1F77B4"], [fill="#006BB1"], [fill="#4682B4"], [fill="#2E5FBD"],
+[fill="#2B5A71"], [fill="#3F7A99"], [fill="#00008B"] { color: var(--blue); fill: currentColor; }
+[stroke="#1F77B4"], [stroke="#006BB1"], [stroke="#4682B4"],
+[stroke="#2B5A71"], [stroke="#3F7A99"] { stroke: var(--blue); }
+
+[fill="brown"], [fill="#C85A53"], [fill="#ED1C24"], [fill="#8B0000"],
+[fill="red"] { color: var(--red); fill: currentColor; }
+[stroke="brown"], [stroke="#C85A53"], [stroke="red"] { stroke: var(--red); }
+[fill="#FF7F0E"] { fill: var(--orange); }
+[stroke="#FF7F0E"] { stroke: var(--orange); }
+[fill="#026601"] { color: var(--green); fill: currentColor; }
+[stroke="#026601"] { stroke: var(--green); }
+[fill="#B39A4E"] { color: var(--gold); fill: currentColor; }
+[stroke="#B39A4E"] { stroke: var(--gold); }
+[fill="#8B4513"] { color: #764216; fill: currentColor; }
+[stroke="#8B4513"] { stroke: #764216; }
+
+/* The exports store letters as reusable paths, except for the phase diagram
+   whose letters are individual outlines. Give the fine strokes a little weight. */
+defs path[id],
+.PSQM > path:not([stroke]):not([fill="#FFF"]) {
+  stroke: currentColor;
+  stroke-width: 0.035%;
+  stroke-linejoin: round;
+}
+
+/* Keep the original continuous scales, dashes, marker sizes and heavy arrows.
+   Only normalize fine axes, ticks and circuit wires, which use different units. */
+:is(.filter_thermalization, .filter_thermality) path[stroke="#000"][fill="none"]:not([stroke-dasharray]),
+.filter_thermality path[stroke="#262626"],
+.PEVP path[stroke-width=".8"],
+.PSQM path[stroke="#000"],
+.QFAMES path[stroke-width=".852"],
+.GOLDEN path[stroke-width=".646"],
+.dissipative_phase path[stroke-width=".797"] {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 0.95px;
+}
+
+.PSQM path[stroke-width=".645"] {
+  stroke-width: 1;
+}

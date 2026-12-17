@@ -1,22 +1,16 @@
 ---
 title: "Unitary dynamics"
 date: 2024-05-28
-
---- 
+---
 
 ## Ancilla-free measurement of complex quantum amplitudes {work="algorithm"}
 
 {{% container image="right" %}}
 
-{{% reference-list %}}
-
-- [1] **Phase-Sensitive Quantum Measurement without Controlled Operations**
-<br /> <span style="color: salmon">***Y. Yang***</span>, *A. Christianen, M. C. Bañuls, D. S. Wild, and J. I. Cirac*,  [Phys. Rev. Lett. **132**, 220601 (2024)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.132.220601)
-
-{{% /reference-list %}}
+{{< reference-list 1 >}}
 
 {{% columns float=right %}}
-{{< figure src="/img/research_PSQM.svg" >}}
+{{< plot src="PSQM" alt="Time evolution circuits and phase reconstruction for the Loschmidt amplitude." >}}
 
 {{% /columns %}}
 
@@ -32,16 +26,10 @@ The Loschmidt amplitude \( \langle \psi' | e^{-iHt} |\psi \rangle \) appears in 
 
 {{% container image="left" %}}
 
-{{% reference-list %}}
-
-- [2] **Simulating Prethermalization Using Near-Term Quantum Computers**
-<br />
-<span style="color: salmon">***Y. Yang***</span>, *A. Christianen, S. Coll-Vinent, V. Smelyanskiy, M. C. Bañuls, T. E. O&prime;Brien, D. S. Wild, and J. I. Cirac*, [PRX Quantum **4**, 030320 (2023)](https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.4.030320)
-
-{{% /reference-list %}}
+{{< reference-list 2 >}}
 
 {{% columns float=left %}}
-{{< figure src="/img/research_PEVP.svg" >}}
+{{< plot src="PEVP" alt="The overlap between the prethermal regime and experimentally accessible Trotter steps and evolution times." >}}
 
 {{% /columns %}}
 

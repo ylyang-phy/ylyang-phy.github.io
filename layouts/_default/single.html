@@ -1,17 +1,23 @@
 {{ define "main" }}
-  {{- /* Research pages with several sections get a section list beside the text (wide windows only). */}}
+  {{- /* One section list serves both the sidebar and the narrow-screen disclosure. */}}
   {{- $toc := and (eq .Section "research") (ge (len (findRE `<li>` .TableOfContents)) 2) }}
   <div class="page{{ if $toc }} page--toc{{ end }}">
     {{- if $toc }}
       <aside class="toc" aria-label="{{ i18n "on_this_page" }}">
+        <button type="button" class="toc__toggle" aria-expanded="false" aria-controls="TableOfContents" hidden>
+          {{ i18n "on_this_page" }}
+          <span class="nav__chevron" aria-hidden="true"></span>
+        </button>
         <p class="toc__label">{{ i18n "on_this_page" }}</p>
         {{ .TableOfContents }}
       </aside>
     {{- end }}
     <article class="content{{ with .Section }} content--{{ . }}{{ end }}{{ with .Params.class }} content--{{ . }}{{ end }}">
-      {{- /* Shown only where the header has no room for the page title (see .profile__page). */}}
-      <div class="page-title" role="heading" aria-level="1">{{ .Title }}</div>
+      {{- if eq .Params.class "bio" }}
+        <h1 class="visually-hidden">{{ .Title }}</h1>
+      {{- end }}
       {{ .Content }}
+      {{ if eq .Section "research" }}{{ partial "research-navigation.html" . }}{{ end }}
     </article>
   </div>
 {{ end }}

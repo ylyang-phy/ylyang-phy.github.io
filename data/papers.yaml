@@ -1,0 +1,46 @@
+# Each list follows the citation numbering on that research page, in both languages.
+filter:
+  - title: Probing Thermalization through Spectral Analysis with Matrix Product Operators
+    authors: [Y. Yang, S. Iblisdir, J. I. Cirac, M. C. Bañuls]
+    venue: Phys. Rev. Lett. **124**, 100602
+    year: 2020
+    url: https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.124.100602
+  - title: Classical algorithms for many-body quantum systems at finite energies
+    authors: [Y. Yang, J. I. Cirac, M. C. Bañuls]
+    venue: Phys. Rev. B **106**, 024307
+    year: 2022
+    note: Editor’s suggestion
+    url: https://journals.aps.org/prb/abstract/10.1103/PhysRevB.106.024307
+  - title: Quantum Filtering and Analysis of Multiplicities in Eigenvalue Spectra
+    authors: [Z. Ding, L. Lin, Y. Yang, R. Zhang]
+    venue: PRX Quantum **7**, 020318
+    year: 2026
+    url: https://journals.aps.org/prxquantum/abstract/10.1103/jch7-734h
+  - title: Thermality of energy-filtered states
+    authors: [Y. Yang, J. I. Cirac, M. C. Bañuls]
+    venue: Phys. Rev. B **114**, 324304
+    year: 2026
+    url: https://link.aps.org/doi/10.1103/3x61-hcmr
+qsim:
+  - title: Phase-Sensitive Quantum Measurement without Controlled Operations
+    authors: [Y. Yang, A. Christianen, M. C. Bañuls, D. S. Wild, J. I. Cirac]
+    venue: Phys. Rev. Lett. **132**, 220601
+    year: 2024
+    url: https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.132.220601
+  - title: Simulating Prethermalization Using Near-Term Quantum Computers
+    authors: [Y. Yang, A. Christianen, S. Coll-Vinent, V. Smelyanskiy, M. C. Bañuls, T. E. O’Brien, D. S. Wild, J. I. Cirac]
+    venue: PRX Quantum **4**, 030320
+    year: 2023
+    url: https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.4.030320
+dissipative:
+  - title: Gauged optimization of locally purified density operators
+    authors: [Y. Yang, R. Chi, H.-E. Li, L. Lin]
+    venue: "arXiv:2612.01220 [quant-ph]"
+    year: 2026
+    url: https://arxiv.org/abs/2612.01220
+    code: https://github.com/ylyang-phy/GOLDEN
+  - title: Dissipative phase decision without ground-state preparation
+    authors: [H.-E. Li*, Y. Yang*, L. Lin]
+    venue: "arXiv:2606.28750 [quant-ph]"
+    year: 2026
+    url: https://arxiv.org/abs/2606.28750

@@ -9,6 +9,4 @@ Visiting Scholar at [Caltech](https://www.cms.caltech.edu/)
 
 ## Research interests {#research-interest}
 
-I develop tensor network methods and quantum algorithms to study the thermal properties and dynamics of quantum many-body systems. I’m especially interested in algorithms for near-term quantum computers.
-
 {{< research-map >}}

@@ -3,37 +3,27 @@ title: "Dissipative dynamics"
 date: 2026-06-30
 ---
 
-## Dissipative cooling in a realistic setting {work="algorithm"}
-
-{{% reference-list %}}
-
-- [1] **Dissipative phase decision without ground-state preparation**
-  <br> *H.-E. Li**, <span style="color: salmon"> ***Y. Yang****</span>, *L. Lin*, [arXiv:2606.28750 [quant-ph]](https://arxiv.org/abs/2606.28750)
-
-{{% /reference-list %}}
-
-<center>{{< figure src="/img/research_dissipative_phase.svg" width="700" >}} </center>
-
-{{% research-description %}}
-
-Dissipative dynamics offers a promising route to preparing thermal and ground states of quantum many-body systems, but many proposed algorithms target the fault-tolerant regime, beyond the reach of near-term devices. We ask what quasi-local, short-time dissipative cooling protocols<sup>[3,4]</sup> can achieve instead. Although they do not prepare the exact ground state, they rapidly reach a low-energy manifold that still carries signatures of quantum phases, including BKT transitions with exponentially small spectral gaps and topological phase transitions in Chern insulators.
-
-{{% /research-description %}}
-
 ## Classical simulation of dissipative dynamics {work="tensor"}
 
-{{% reference-list %}}
+{{< reference-list 1 >}}
 
-- [2] **Gauged optimization of locally purified density operators**
-  <br> <span style="color: salmon"> ***Y. Yang***</span>, *R. Chi*, *H.-E. Li*, *L. Lin*, [arXiv:2612.01220 [quant-ph]](https://arxiv.org/abs/2612.01220) · [Code on GitHub](https://github.com/ylyang-phy/GOLDEN)
-
-{{% /reference-list %}}
-
-<center>{{< figure src="/img/research_GOLDEN.svg" width="800" >}} </center>
+{{< plot src="GOLDEN" width=760 alt="Alternating optimization of the locally purified density operator and its auxiliary gauge." >}}
 
 {{% research-description %}}
 
 Classically assessing dissipative quantum algorithms in large systems requires simulating dynamics of mixed quantum states. ***Locally purified density operators*** (LPDOs) keep the simulated quantum state physical by construction, but their accuracy is limited by how the purification is compressed. We introduce ***GOLDEN***, which jointly optimizes the purification and its auxiliary gauge. It outperforms existing LPDO compression methods and direct matrix-product-operator evolution for noisy circuits and dissipative cooling, and lets us explicitly simulate system-bath Gibbs state preparation in a nonintegrable chain, providing classical benchmarks for experiments.
+
+{{% /research-description %}}
+
+## Dissipative cooling in a realistic setting {work="algorithm"}
+
+{{< reference-list 2 >}}
+
+{{< plot src="dissipative_phase" width=760 alt="Comparison of phase identification from equilibrium calculations and short-time dissipative dynamics." >}}
+
+{{% research-description %}}
+
+Dissipative dynamics offers a promising route to preparing thermal and ground states of quantum many-body systems, but many proposed algorithms target the fault-tolerant regime, beyond the reach of near-term devices. We ask what quasi-local, short-time dissipative cooling protocols<sup>[3,4]</sup> can achieve instead. Although they do not prepare the exact ground state, they rapidly reach a low-energy manifold that still carries signatures of quantum phases, including BKT transitions with exponentially small spectral gaps and topological phase transitions in Chern insulators.
 
 {{% /research-description %}}
 

@@ -1,0 +1,21 @@
+{{- /* Cycle through the topics in the same order as the localized Research menu. */ -}}
+{{- range where site.Menus.main "Identifier" "research" }}
+  {{- $topics := .Children }}
+  {{- $count := len $topics }}
+  {{- range $i, $topic := $topics }}
+    {{- if and (gt $count 1) (eq $topic.Page $) }}
+      {{- $previous := index $topics (mod (add $i (sub $count 1)) $count) }}
+      {{- $next := index $topics (mod (add $i 1) $count) }}
+      <nav class="research-nav" aria-label="{{ i18n "research_topics" }}">
+        <a href="{{ $previous.URL }}" rel="prev">
+          <span><span aria-hidden="true">←</span> {{ i18n "previous_topic" }}</span>
+          {{ $previous.Name }}
+        </a>
+        <a href="{{ $next.URL }}" rel="next">
+          <span>{{ i18n "next_topic" }} <span aria-hidden="true">→</span></span>
+          {{ $next.Name }}
+        </a>
+      </nav>
+    {{- end }}
+  {{- end }}
+{{- end }}

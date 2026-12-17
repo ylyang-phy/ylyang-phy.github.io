@@ -43,7 +43,8 @@
   {{ template "_internal/opengraph.html" . }}
   {{ template "_internal/twitter_cards.html" . }}
 
-  {{ if .Param "math" }}
+  {{- /* Match the TeX delimiters configured below in the rendered page body. */}}
+  {{ if or (in .Content "\\(") (in .Content "\\[") (in .Content "$$") }}
     <script>
       window.MathJax = {
         tex: {

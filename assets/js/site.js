@@ -47,12 +47,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Section list on research pages: mark the section currently being read.
+  // Without JavaScript, the section links remain available at every width.
+  const toc = document.querySelector('.toc');
+  const tocToggle = toc?.querySelector('.toc__toggle');
+  if (tocToggle) {
+    const setOpen = (open) => tocToggle.setAttribute('aria-expanded', String(open));
+    tocToggle.hidden = false;
+    tocToggle.addEventListener('click', () => setOpen(tocToggle.getAttribute('aria-expanded') !== 'true'));
+    toc.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setOpen(false);
+    });
+    toc.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && tocToggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        tocToggle.focus();
+      }
+    });
+  }
+
+  // Mark the section currently being read.
   const tocLinks = [...document.querySelectorAll('.toc a')];
   const tocTargets = tocLinks
     .map((link) => ({ link, heading: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
     .filter((entry) => entry.heading);
   if (tocTargets.length) {
+    let active = null;
     const markCurrent = () => {
       const line = 150; // just below the sticky header
       let current = null;
@@ -61,7 +80,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const atBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 4;
       if (atBottom) current = tocTargets[tocTargets.length - 1];
-      tocTargets.forEach((entry) => entry.link.classList.toggle('toc__link--active', entry === current));
+      if (current === active) return;
+      active?.link.removeAttribute('aria-current');
+      current?.link.setAttribute('aria-current', 'location');
+      active = current;
     };
     document.addEventListener('scroll', markCurrent, { passive: true });
     window.addEventListener('resize', markCurrent);
